@@ -1,4 +1,3 @@
-
 name: Playwright Tests
 
 on:
@@ -29,5 +28,8 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
-          path: playwright-report/
+          path: |
+            reports/
+            test-results/
+            playwright-report/
           retention-days: 30
