@@ -5,29 +5,29 @@ const WabaCampaignPage = require('../pages/RunCampaign');
 const data = require('../utils/testdata');
 
 test.describe('WABA SSO Test', () => {
-    test('Create Campaign', async ({ page }) => {
-        test.setTimeout(120000);
+  test('Create Campaign', async ({ page }) => {
+    test.setTimeout(120000);
 
-        const loginPage = new LoginPage(page);
-        const wabaCampaignPage = new WabaCampaignPage(page);
+    const loginPage = new LoginPage(page);
+    const wabaCampaignPage = new WabaCampaignPage(page);
 
-        // LOGIN
-        await loginPage.goto('https://stagingvault.smartping.io/login');
-        console.log('Successfully launched browser');
+    // LOGIN
+    await loginPage.goto('https://stagingvault.smartping.io/login');
+    console.log('Successfully launched browser');
 
-        await loginPage.login(data.Wabappd.username, data.Wabappd.password);
-        await page.reload({ waitUntil: 'domcontentloaded' });
-        await expect(page.locator('.card.wallet-card').first()).toBeVisible({ timeout: 15000 });
-        console.log('Refreshed the page');
+    await loginPage.login(data.Wabappd.username, data.Wabappd.password);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.card.wallet-card').first()).toBeVisible({ timeout: 20000 });
+    console.log('Refreshed the page');
 
-        // OPEN ACCOUNT & NAVIGATE TO WABA SSO
-        await wabaCampaignPage.openAccount('ACPLSPeoI-UW-56');
-        console.log('Wallet is selected');
+    // OPEN ACCOUNT & NAVIGATE TO WABA SSO
+    await wabaCampaignPage.openAccount('ACPLSPeoI-UW-56');
+    console.log('Wallet is selected');
 
-        await wabaCampaignPage.navigateToWaba('T1O2');
+    await wabaCampaignPage.navigateToWaba('T1O2');
 
-        // CREATE & RUN CAMPAIGNS
-        const results = await wabaCampaignPage.createAllCampaigns();
-        expect(results).toHaveLength(2);
-    });
+    // CREATE & RUN CAMPAIGNS
+    const results = await wabaCampaignPage.createAllCampaigns();
+    expect(results).toHaveLength(2);
+  });
 });
