@@ -1,6 +1,6 @@
 const { defineConfig } = require('@playwright/test');
-const fs = require('fs');
 
+const isCI = !!process.env.CI;
 const timestamp = new Date()
   .toISOString()
   .replace(/[:.]/g, '-');
@@ -8,10 +8,13 @@ const timestamp = new Date()
 const reportFolder = `reports/${timestamp}`;
 
 module.exports = defineConfig({
-
   testDir: './tests',
 
+  // Give staging + SSO + multi-campaign runs enough headroom in CI
+  timeout: isCI ? 120000 : 60000,
+
   reporter: [
+    ['list'],
     [
       'html',
       {
@@ -23,18 +26,13 @@ module.exports = defineConfig({
 
   use: {
     browserName: 'chromium',
-
-    headless: true,
-
-    viewport: null,
-
+    headless: isCI ? true : false,
+    viewport: isCI ? { width: 1280, height: 720 } : null,
     launchOptions: {
-      args: ['--start-maximized']
+      args: isCI ? [] : ['--start-maximized']
     },
-
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'retain-on-failure'
   }
-
 });
