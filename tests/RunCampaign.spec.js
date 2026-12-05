@@ -16,9 +16,8 @@ test.describe('WABA SSO Test', () => {
         console.log('Successfully launched browser');
 
         await loginPage.login(data.Wabappd.username, data.Wabappd.password);
-        await page.waitForTimeout(1000);
-        await page.reload({ waitUntil: 'networkidle' });
-        await expect(page.locator('.card.wallet-card').first()).toBeVisible();
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        await expect(page.locator('.card.wallet-card').first()).toBeVisible({ timeout: 15000 });
         console.log('Refreshed the page');
 
         // OPEN ACCOUNT & NAVIGATE TO WABA SSO

@@ -1,3 +1,4 @@
+const path = require('path');
 const { expect } = require('@playwright/test');
 
 class WabaPage {
@@ -38,7 +39,7 @@ class WabaPage {
         this.uploadmedia = '[class="upload_image"]';
 
         // BODY & VARIABLES
-        this.body = '[class="ql-editor ql-blank"]';
+        this.body = '.ql-editor';
         this.variablename = '[formcontrolname="variableName"]';
 
         // BUTTONS
@@ -86,7 +87,7 @@ Thank you {{2}} for shopping with us!`,
     }
 
     async openAccount(accountName) {
-        const card = this.accountCard(accountName);
+        const card = this.accountCard(accountName).first();
         await this.openBtn(card).click();
     }
 
@@ -99,6 +100,7 @@ Thank you {{2}} for shopping with us!`,
         await this.page
             .locator('tr')
             .filter({ hasText: rowCode })
+            .first()
             .locator(this.sso)
             .click();
 
@@ -140,22 +142,29 @@ Thank you {{2}} for shopping with us!`,
             .click();
 
         // CATEGORY & SUBCATEGORY
-    await this.popup.locator(this.category).click();
-await this.popup.locator('.ng-option-label', { hasText: new RegExp(`^${category}$`) }).click();
+        await this.popup.locator(this.category).click();
+        await this.popup
+            .locator('.ng-option-label', { hasText: new RegExp(`^${category}$`) })
+            .click();
 
-if (category === 'Marketing') {
-    await this.popup.locator(this.subcategory).click();
-    await this.popup.locator('.ng-option-label', { hasText: /^Default$/ }).click();
-}
+        if (category === 'Marketing') {
+            await this.popup.locator(this.subcategory).click();
+            await this.popup.locator('.ng-option-label', { hasText: /^Default$/ }).click();
+        }
 
         // HEADER & FILE UPLOAD
         await this.popup.locator(this.header).click();
         await this.popup.locator(this.headerType).click();
         await this.popup.locator('.ng-option-label', { hasText: /^Document$/ }).click();
-        await this.popup.locator('input[type="file"]').setInputFiles('testdata/PDF file.pdf');
+
+        const mediaPath = path.resolve(__dirname, '../testdata/PDF file.pdf');
+        await this.popup.locator('input[type="file"]').setInputFiles(mediaPath);
 
         // BODY & VARIABLES
-        await this.popup.locator(this.body).fill(content.body);
+        const editor = this.popup.locator(this.body).first();
+        await editor.click();
+        await editor.fill(content.body);
+
         const variables = this.popup.locator(this.variablename);
         await variables.nth(0).fill(content.variables[0]);
         await variables.nth(1).fill(content.variables[1]);
@@ -163,7 +172,11 @@ if (category === 'Marketing') {
         // BUTTONS
         await this.popup.locator(this.buttonslide).click();
         await this.popup.locator(this.buttons).click();
-        await this.popup.getByText('Quick Reply').click();
+        await this.popup
+            .locator('.ng-option-label, [role="option"]')
+            .filter({ hasText: /^Quick Reply$/ })
+            .first()
+            .click();
         await this.popup.locator(this.addbtn).click();
         await this.popup.locator(this.quickreplytext).fill(content.buttonText);
 

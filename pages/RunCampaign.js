@@ -1,3 +1,4 @@
+const path = require('path');
 const { expect } = require('@playwright/test');
 
 class WabaCampaignPage {
@@ -48,7 +49,7 @@ class WabaCampaignPage {
     }
 
     async openAccount(accountName) {
-        const card = this.accountCard(accountName);
+        const card = this.accountCard(accountName).first();
         console.log(`Opening account: ${accountName}`);
         await this.openBtn(card).click();
     }
@@ -62,6 +63,7 @@ class WabaCampaignPage {
         await this.page
             .locator('tr')
             .filter({ hasText: rowCode })
+            .first()
             .locator(this.sso)
             .click();
 
@@ -100,7 +102,8 @@ class WabaCampaignPage {
 
         // Import Recipients
         await this.popup.getByText('Import Recipients', { exact: true }).click();
-        await this.popup.locator(this.file).setInputFiles('testdata/Copyoffer.csv');
+        const csvPath = path.resolve(__dirname, '../testdata/Copyoffer.csv');
+        await this.popup.locator(this.file).setInputFiles(csvPath);
         await this.popup.locator(this.proceed).click();
 
         // Select Mobile Number Header
@@ -110,19 +113,19 @@ class WabaCampaignPage {
         // Continue
         await this.popup.getByText('Click to continue', { exact: true }).click();
 
-      const csvHeaders = this.popup.locator(this.selectheader);
+        const csvHeaders = this.popup.locator(this.selectheader);
 
-// Map Var1
-await csvHeaders.nth(0).click();
-const var1Option = this.popup.locator('.ng-option', { hasText: /^Var1$/ }).first();
-await var1Option.waitFor({ state: 'visible' });
-await var1Option.click();
+        // Map Var1
+        await csvHeaders.nth(0).click();
+        const var1Option = this.popup.locator('.ng-option', { hasText: /^Var1$/ }).first();
+        await var1Option.waitFor({ state: 'visible' });
+        await var1Option.click();
 
-// Map Var2
-await csvHeaders.nth(1).click();
-const var2Option = this.popup.locator('.ng-option', { hasText: /^Var2$/ }).first();
-await var2Option.waitFor({ state: 'visible' });
-await var2Option.click();
+        // Map Var2
+        await csvHeaders.nth(1).click();
+        const var2Option = this.popup.locator('.ng-option', { hasText: /^Var2$/ }).first();
+        await var2Option.waitFor({ state: 'visible' });
+        await var2Option.click();
 
         /*
         if (templateType === 'Marketing') {
