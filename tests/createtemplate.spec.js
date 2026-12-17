@@ -10,11 +10,9 @@ test.describe('WABA SSO Test', () => {
 
     const loginPage = new LoginPage(page);
     const wabaPage = new WabaPage(page);
-
-    await loginPage.goto('https://stagingvault.smartping.io/login');
-    await loginPage.login(data.Wabappd.username, data.Wabappd.password);
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await expect(page.locator('.card.wallet-card').first()).toBeVisible({ timeout: 20000 });
+await loginPage.goto('https://stagingvault.smartping.io/login');
+await loginPage.login(data.Wabappd.username, data.Wabappd.password);
+await expect(page.locator('.card.wallet-card').first()).toBeVisible({ timeout: 20000 });
 
     await wabaPage.openAccount('ACPLSPeoI-UW-56');
     await wabaPage.navigateToWaba('T1O2');

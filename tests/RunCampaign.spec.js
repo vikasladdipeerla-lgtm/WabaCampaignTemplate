@@ -15,7 +15,7 @@ test.describe('WABA SSO Test', () => {
    await loginPage.goto('https://stagingvault.smartping.io/login');
 
 console.log('Successfully launched browser');
-
+await expect(page.locator('.card.wallet-card').first()).toBeVisible({ timeout: 20000 });
 await loginPage.login(
     data.Wabappd.username,
     data.Wabappd.password
