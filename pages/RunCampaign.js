@@ -45,6 +45,7 @@ class WabaCampaignPage {
 
     this.wabaNumbers = [
       'WABA no. - 919912341590 WABA id - 435711037685804',
+      'WABA no. - 911725609370 WABA id - 1954162265542413',
     ];
   }
 
@@ -163,7 +164,7 @@ class WabaCampaignPage {
       }
 
       console.table(results);
-      console.log('All Marketing and Utility campaigns completed for sapl WABA number.');
+      console.log('All Marketing and Utility campaigns completed for configured WABA numbers.');
       return results;
     } finally {
       if (this.popup && !this.popup.isClosed()) {

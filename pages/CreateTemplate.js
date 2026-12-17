@@ -55,6 +55,7 @@ class WabaPage {
     // WABA OPTIONS (keyed by WABA number)
     this.wabaOptions = {
       '919912341590': 'WABA no. - 919912341590 WABA id - 435711037685804',
+      '911725609370': 'WABA no. - 911725609370 WABA id - 1954162265542413',
     };
 
     // MARKETING AND UTILITY CONTENT
@@ -189,7 +190,7 @@ Thank you {{2}} for shopping with us!`,
   }
 
   async createFourTemplates() {
-    const wabaNumbers = ['919912341590'];
+    const wabaNumbers = ['919912341590', '911725609370'];
     const categories = ['Marketing', 'Utility'];
     const createdTemplates = [];
 

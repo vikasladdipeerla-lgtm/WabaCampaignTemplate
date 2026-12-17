@@ -5,8 +5,8 @@ const WabaPage = require('../pages/CreateTemplate');
 const data = require('../utils/testdata');
 
 test.describe('WABA SSO Test', () => {
-  test('Create Marketing and Utility Templates for WABA Number', async ({ page }) => {
-    test.setTimeout(120000);
+  test('Create Marketing and Utility Templates for WABA Numbers', async ({ page }) => {
+    test.setTimeout(200000);
 
     const loginPage = new LoginPage(page);
     const wabaPage = new WabaPage(page);
@@ -20,6 +20,6 @@ test.describe('WABA SSO Test', () => {
     await wabaPage.navigateToWaba('T1O2');
 
     const results = await wabaPage.createFourTemplates();
-    expect(results).toHaveLength(2);
+    expect(results).toHaveLength(4);
   });
 });
